@@ -10,7 +10,7 @@ export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
   const [onlineUsers, setOnlineUsers] = useState([]);
   const [authUser] = useAuth();
-const BASE_URL =import.meta.env.VITE_API_URL
+const BASE_URL = "http://localhost:4001"|| import.meta.env.VITE_API_URL
   useEffect(() => {
     if (authUser) {
      console.log("call")

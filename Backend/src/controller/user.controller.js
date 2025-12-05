@@ -1,6 +1,6 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
-import createTokenAndSaveCookie from "../jwt/generateToken.js";
+import createTokenAndSaveCookie from "../constant/generateToken.js";
 
 export const allUsers = async (req, res) => {
   try {
@@ -13,6 +13,7 @@ export const allUsers = async (req, res) => {
     console.log("Error in allUsers Controller: " + error);
   }
 };
+
 export const signup = async (req, res) => {
   const { fullname, email, password, confirmPassword } = req.body;
   try {
@@ -47,10 +48,12 @@ export const signup = async (req, res) => {
     res.status(500).json({ error: "Internal server error" });
   }
 };
+
 export const login = async (req, res) => {
   const { email, password } = req.body;
   try {
     const user = await User.findOne({ email });
+    console.log(user)
     const isMatch = await bcrypt.compare(password, user.password);
     if (!user || !isMatch) {
       return res.status(400).json({ error: "Invalid user credential" });
@@ -69,10 +72,11 @@ export const login = async (req, res) => {
     res.status(500).json({ error: "Internal server error" });
   }
 };
+
 export const logout = async (req, res) => {
   try {
     res.clearCookie("jwt");
-    res.status(201).json({ message: "User logged out successfully" });
+    res.status(201).json({ message: "successfully logged out" });
   } catch (error) {
     console.log(error);
     res.status(500).json({ error: "Internal server error" });

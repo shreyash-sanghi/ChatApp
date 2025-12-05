@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
+import { envProvider } from "../constant/envProvider.js";
 
 const secureRoute = async (req, res, next) => {
   try {
@@ -7,7 +8,7 @@ const secureRoute = async (req, res, next) => {
     if (!token) {
       return res.status(401).json({ error: "No token, authorization denied" });
     }
-    const decoded = jwt.verify(token, process.env.JWT_TOKEN);
+    const decoded = jwt.verify(token, envProvider.jwt_secret);
     if (!decoded) {
       return res.status(401).json({ error: "Invalid Token" });
     }

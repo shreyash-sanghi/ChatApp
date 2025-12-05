@@ -39,7 +39,7 @@ function Messages() {
         <div className="flex items-center justify-center h-full">
           <div className="text-center bg-white/5 backdrop-blur-lg rounded-xl p-6 border border-white/10">
             <p className="text-gray-400">
-              👋 Say Hello
+              👋 Hello
             </p>
           </div>
         </div>

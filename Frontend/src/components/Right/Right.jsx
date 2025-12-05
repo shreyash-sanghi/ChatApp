@@ -40,7 +40,7 @@ function Right() {
                 <h3 className="text-white font-semibold">
                   {selectedConversation.fullname}
                 </h3>
-                <span className="text-xs text-green-400">● Online</span>
+                {/* <span className="text-xs text-green-400">● Online</span> */}
               </div>
             </div>
           </div>

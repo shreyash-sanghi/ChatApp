@@ -8,9 +8,7 @@
     "dev":"nodemon",
     "start": "nodemon index.js"
   },
-  "keywords": [
-    "MERN"
-  ],
+  "keywords": [],
   "author": "Akhilesh",
   "license": "ISC",
   "dependencies": {
